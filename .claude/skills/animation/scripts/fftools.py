@@ -70,6 +70,6 @@ def speech_bounds(path, threshold_db=-40, min_silence=0.05):
         speech_start = ends[0]
     if starts and (not ends or starts[-1] > ends[-1]):
         speech_end = starts[-1]  # trailing silence runs to EOF without an end mark
-    elif starts and ends and len(starts) > 1 and ends[-1] >= total - 0.03:
-        speech_end = starts[-1]  # trailing silence closed at EOF
+    elif starts and ends and len(starts) > 1 and ends[-1] >= total - 0.15:
+        speech_end = starts[-1]  # trailing silence closed at EOF (mp3 padding adds ~0.1 s)
     return round(speech_start, 3), round(speech_end, 3), round(total, 3)

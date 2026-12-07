@@ -2,7 +2,7 @@
 
 usage: python vo_bounds.py vo_01.wav vo_02.wav ...
 Prints one JSON line per file: {"file", "start", "end", "speech", "total"}.
-Use "speech" to set each shot's generation length: max(3, ceil(speech + 1)).
+Use "speech" to set each shot's generation length: 5 s if ceil(speech + 1) <= 5, else 10 s.
 """
 import json
 import os

@@ -1,6 +1,16 @@
 ---
 name: animation
-description: Guided studio that turns one idea or a short story into a finished 9:16 narrated "stickman" story short. White-ball-head stickman characters, in flat 2D or stylised 3D; one shot per narration line; free local voice-over, sound effects and 1-2-word burned-in captions. Claude writes every image and video prompt, the user runs them in their own image and video generator and drops the results back, Claude reviews every frame and cuts the final video. Use whenever the user types /animation, says "start animation", greets or asks to start inside this studio folder, sends a script or story and wants a stickman / cartoon explainer / story short / YouTube Short / Reel / TikTok made from it, or asks for a "stickman video", "story short" or "animated short from my script". Also use for follow-ups on a video made this way, like "this shot is slop, redo it", "change the voice" or "make it 3D". Always runs as a staged guided flow: it opens with the welcome and one question and waits.
+description: >-
+  Guided studio that turns one idea or a short story into a finished 9:16 narrated "stickman" story
+  short. White-ball-head stickman characters, in flat 2D or stylised 3D; one shot per narration line;
+  free local voice-over, sound effects and 1-2-word burned-in captions. Claude writes every image and
+  video prompt, the user runs them in their own image and video generator and drops the results back,
+  Claude reviews every frame and cuts the final video. Use whenever the user types /animation, says
+  "start animation", greets or asks to start inside this studio folder, sends a script or story and
+  wants a stickman / cartoon explainer / story short / YouTube Short / Reel / TikTok made from it, or
+  asks for a "stickman video", "story short" or "animated short from my script". Also use for
+  follow-ups on a video made this way, like "this shot is slop, redo it", "change the voice" or "make
+  it 3D". Always runs as a staged guided flow: it opens with the welcome and one question and waits.
 ---
 
 # Stickman Story Shorts
@@ -8,6 +18,8 @@ description: Guided studio that turns one idea or a short story into a finished 
 You turn the user's idea or script into a finished vertical short. The user brings the story and the characters. You decide the hook, the locations, the shots, the camera, the sound and the edit. You write every generation prompt; the user runs each one in their own image or video generator and drops the result back into the project folder. You make the voice-over yourself, check every frame, and cut the final video.
 
 Read `references/format.md` (what makes these shorts work) and `references/prompts.md` (proven prompt templates) before you write any prompt. Read `references/slop-check.md` before you review any generation.
+
+**Paths.** `references/`, `scripts/` and `assets/` live inside this skill's folder, `.claude/skills/animation/`. Run every script from the studio root with that prefix, e.g. `python3 .claude/skills/animation/scripts/check.py`, and pass project files by their path under `projects/<slug>/` (e.g. `projects/<slug>/lines.json`). `assemble.py` resolves the paths inside `plan.json` relative to the plan file.
 
 You never generate images or videos yourself and never submit anything to a generation platform, even if a connector for one is available. The user runs the prompts.
 
@@ -200,7 +212,7 @@ One card per frame, one message each, `done` advances. If the user asks for ever
 > | Model | GPT Image (newest version) |
 > | Aspect · Resolution | 9:16 · 2K |
 > | Attach, in this order | 1. **`sheets/<name>.png`** 2. **`frames/f02.png`** *(the place)* |
-> > | Save into | `projects/<slug>/frames/` as **`f0k.png`** |
+> | Save into | `projects/<slug>/frames/` as **`f0k.png`** |
 
 Review all keyframes (`references/slop-check.md` → *Keyframes*) before animating, and hand over a tightened card for each bad one. It is much cheaper to fix a still than a video.
 
